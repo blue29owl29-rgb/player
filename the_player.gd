@@ -11,25 +11,26 @@ extends CharacterBody2D
 var Input_lock = false
 const max_hp = 5
 @export var hp = 5
-@export var timer_end = false
+var timer_end = false
 const the_player_damge = 1
 var enmey 
 var can_attack = false
 var attack = false
 const dash_speed = 2000
-@export var wall_push = 2000
+var wall_push = 2000
 const  max_jumps = 2
 var  jump_lift = 2
 const jump = -600
 const speed = 200
 const  gravity = 1200
-@export var  GRAVITY_PP = 600
+var  GRAVITY_PP = 600
 var dir = 0.0
 var dead = false
 var facing
 var heart= preload("res://heart.tscn")
 var Kb = false
 var invincible = false
+var dash_timer = 0.0
 func _ready() -> void:
 	
 	hp = max_hp
@@ -54,6 +55,9 @@ func _physics_process(delta):
 			facing = sign(dir)
 			if !can_attack:
 				$visuals.scale.x = facing
+		dash_timer = max(dash_timer - delta , 0)
+		if !Kb and dash_timer <=0:
+			velocity.x = dir * speed
 		if not is_on_floor() and ! is_on_wall():
 			velocity.y += gravity * delta
 		else :
@@ -120,14 +124,20 @@ func lose_hearts():
 func _JUMP():
 	if Input.is_action_just_released("jump") and velocity.y < 0:
 		jump_lift -= 1 
-		@warning_ignore("integer_division")
 		velocity.y =  jump / 4
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = jump
+	if Input.is_action_just_pressed("jump") :
+		if is_on_floor():
+			velocity.y = jump
+		elif jump_lift > 0:
+			jump_lift -=1
+			velocity.y = jump
 func _dash():
-	if Input.is_action_just_pressed("dash"):
+	if Input.is_action_just_pressed("dash")and dash_timer <= 0 and !Kb:
+		dash_timer = 0.2
 		var dir_Ax = sign(dir)
-		velocity.x += dash_speed * dir_Ax 
+		if dir_Ax == 0:
+			dir_Ax = visuals.scale.x
+		velocity.x = dir_Ax * dash_speed 
 func _on_wall():
 	if is_on_wall() : 
 		jump_lift = max_jumps
@@ -169,8 +179,6 @@ func take_dmg(amount,pos = null):
 	invincible = false
 		
 	
-	await lose_hearts()
-	draw_hearts()
 func _dead():
 	my_hurt_box.dead = true
 	get_tree().change_scene_to_file("res://dead.tscn")
