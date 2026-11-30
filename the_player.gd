@@ -31,6 +31,7 @@ var heart= preload("res://heart.tscn")
 var Kb = false
 var invincible = false
 var dash_timer = 0.0
+var last_adir =Vector2.ZERO
 func _ready() -> void:
 	
 	hp = max_hp
@@ -78,6 +79,7 @@ func _idle():
 func _Attack():
 	
 	var Adir = Input.get_vector("left","right","up","down")
+	last_adir = Adir
 	print(Adir)
 	if abs(Adir.y) > abs(Adir.x):
 		if Adir.y < 0:
@@ -149,6 +151,8 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 		print("i see")
 		enmey = area
 		attack = true
+		if can_attack :
+			_hit(area)
 func _on_hit_box_area_exited(area: Area2D) -> void:
 	if enmey == area:
 		attack = false
@@ -164,6 +168,7 @@ func take_dmg(amount,pos = null):
 	hp -= amount
 	var push_dir = -visuals.scale.x
 	if pos != null:
+		print("dy: ", pos.y - global_position.y)
 		var d = sign(global_position.x - pos.x)
 		if d != 0:
 			push_dir = d
@@ -186,5 +191,10 @@ func _dead():
 	my_hurt_box.dead = true
 	get_tree().change_scene_to_file("res://dead.tscn")
 	
-	
-	
+func _hit(e):
+	if e and is_instance_valid(e) and e.dead == false:
+		e.give_dmg (the_player_damge)
+		if last_adir.y > 0:
+			velocity.y = -500
+			jump_lift = max_jumps
+		

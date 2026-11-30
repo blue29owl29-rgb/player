@@ -10,7 +10,8 @@ size = Vector2(26, 25)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5egib"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vd04c"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_ch8sh"]
+radius = 80.82523
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1vbne"]
 
@@ -36,8 +37,8 @@ debug_color = Color(0, 0.69803923, 0.21568628, 0.25882354)
 [node name="See_Area" type="Area2D" parent="." unique_id=1576427608]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="See_Area" unique_id=200967240]
-scale = Vector2(12.439999, 1)
-shape = SubResource("RectangleShape2D_vd04c")
+scale = Vector2(1.1265018, 1.1227095)
+shape = SubResource("CircleShape2D_ch8sh")
 
 [node name="visuals" type="Node2D" parent="." unique_id=675295974]
 
