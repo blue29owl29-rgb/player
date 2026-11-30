@@ -9,7 +9,7 @@ extends CharacterBody2D
 @onready var my_hurt_box = $Hurt_box
 
 var Input_lock = false
-const max_hp = 50
+const max_hp = 5
 @export var hp = 5
 @export var timer_end = false
 const the_player_damge = 1
@@ -30,9 +30,6 @@ var facing
 var heart= preload("res://heart.tscn")
 var Kb = false
 var invincible = false
-
-enum state { Idle , Attacking , On_Wall , Dead }
-@export var State = state.Idle
 func _ready() -> void:
 	
 	hp = max_hp
@@ -49,15 +46,10 @@ func _physics_process(delta):
 	if Input.is_action_just_pressed("stop menu"):
 		Input_lock = true
 		panel.panel()
-		
-	match state:
-		state.Idle : _idle()
-		state.Attacking : _Attack()
-		state.On_Wall : _on_wall()
-		state.Dead : pass
 	if Input_lock == false:
 		dir = Input.get_axis("left" , "right")
-		velocity.x = dir * speed
+		if !Kb:
+			velocity.x = dir * speed
 		if dir != 0:
 			facing = sign(dir)
 			if !can_attack:
