@@ -18,7 +18,7 @@ var can_attack = false
 var attack = false
 const dash_speed = 600
 var wall_push = 300
-var  max_jumps = 2
+var  max_jumps = 1
 var  jump_lift = 2
 const jump = -600
 const speed = 200
@@ -37,7 +37,7 @@ func _ready() -> void:
 	hp = max_hp
 	the_attack.hide()
 	draw_hearts()
-	print(HBox.get_child_count())
+	
 func _physics_process(delta):
 	hp = min(hp , max_hp)
 	if hp <= 0 :
@@ -80,7 +80,7 @@ func _Attack():
 	
 	var Adir = Input.get_vector("left","right","up","down")
 	last_adir = Adir
-	print(Adir)
+	
 	if abs(Adir.y) > abs(Adir.x):
 		if Adir.y < 0:
 			hit_box.position = Vector2(0, -32)
@@ -95,10 +95,9 @@ func _Attack():
 	can_attack = true
 	the_attack.show()
 	attack_timer.start()
-	if attack and enmey and is_instance_valid(enmey) and enmey.dead == false:
-		enmey.give_dmg(the_player_damge)
-		if Adir.y > 0 :
-			velocity.y = -500
+	if attack and enmey :
+		_hit(enmey)
+
 func heal(amount):
 	hp = min(hp + amount , max_hp)
 	var new_heart = draw_hearts()
@@ -123,7 +122,7 @@ func lose_hearts():
 
 func _JUMP():
 	if Input.is_action_just_released("jump") and velocity.y < 0:
-		max_jumps = 1 
+		 
 		velocity.y =  jump / 4
 	if Input.is_action_just_pressed("jump") :
 		if is_on_floor():
@@ -148,7 +147,7 @@ func _on_wall():
 func _on_hit_box_area_entered(area: Area2D) -> void:
 	
 	if area.is_in_group("Enemy"):
-		print("i see")
+		
 		enmey = area
 		attack = true
 		if can_attack :
@@ -168,7 +167,6 @@ func take_dmg(amount,pos = null):
 	hp -= amount
 	var push_dir = -visuals.scale.x
 	if pos != null:
-		print("dy: ", pos.y - global_position.y)
 		var d = sign(global_position.x - pos.x)
 		if d != 0:
 			push_dir = d
