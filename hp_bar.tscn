@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://ciaer25d0no5f"]
+
+[ext_resource type="Script" uid="uid://cld5lso3lty4v" path="res://hp_bar.gd" id="1_ybxu1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8he5j"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5egib"]
+bg_color = Color(0.8784314, 0.13725491, 0.12156863, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dulu7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vd04c"]
+bg_color = Color(1, 1, 1, 1)
+
+[node name="hp_bar" type="ProgressBar" unique_id=1928565369]
+offset_right = 4.10009
+offset_bottom = 14.394715
+scale = Vector2(93.41258, 0.97257924)
+theme_override_styles/background = SubResource("StyleBoxFlat_8he5j")
+theme_override_styles/fill = SubResource("StyleBoxFlat_5egib")
+value = 50.0
+show_percentage = false
+script = ExtResource("1_ybxu1")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=858014434]
+z_index = -1
+layout_mode = 0
+offset_right = 4.162474
+offset_bottom = 14.394715
+scale = Vector2(0.9850127, 1)
+theme_override_styles/background = SubResource("StyleBoxFlat_dulu7")
+theme_override_styles/fill = SubResource("StyleBoxFlat_vd04c")
+value = 60.0
+show_percentage = false
+
+[node name="Timer" type="Timer" parent="." unique_id=1690217330]
+wait_time = 0.632
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

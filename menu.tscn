@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://cvkvtb25je5tc"]
+
+[ext_resource type="Script" uid="uid://cgm334gm3jkuv" path="res://button.gd" id="1_lti8b"]
+
+[node name="menu" type="Control" unique_id=2045347596]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_vertical_guides_ = [641.0]
+metadata/_edit_horizontal_guides_ = [192.0, 295.0, 315.0, 414.0, 438.0, 142.0, 20.0]
+
+[node name="Panel" type="Panel" parent="." unique_id=509565928]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Panel" unique_id=1022244514]
+layout_mode = 0
+offset_left = 184.0
+offset_top = 26.00003
+offset_right = 269.0
+offset_bottom = 49.00003
+scale = Vector2(9.591008, 6.8417983)
+text = "  اسم اللعبة  "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Panel" unique_id=1393316067]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 196.0
+offset_right = 482.0
+offset_bottom = 227.0
+scale = Vector2(6.2183094, 3.3591826)
+button_mask = 7
+text = "العب"
+autowrap_trim_flags = 0
+icon_alignment = 1
+text_direction = 2
+language = "ar"
+script = ExtResource("1_lti8b")
+
+[node name="Button2" type="Button" parent="Panel" unique_id=450189122]
+layout_mode = 0
+offset_left = 387.0
+offset_top = 318.0
+offset_right = 448.0
+offset_bottom = 349.0
+scale = Vector2(6.2183094, 3.3591826)
+button_mask = 7
+text = "اعدادات"
+autowrap_trim_flags = 0
+icon_alignment = 1
+text_direction = 2
+language = "ar"
+
+[node name="Button3" type="Button" parent="Panel" unique_id=2012744780]
+layout_mode = 0
+offset_left = 385.0
+offset_top = 443.0
+offset_right = 446.0
+offset_bottom = 474.0
+scale = Vector2(6.2183094, 3.3591826)
+button_mask = 7
+text = "من نحن"
+autowrap_trim_flags = 0
+icon_alignment = 1
+text_direction = 2
+language = "ar"

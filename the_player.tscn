@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://dfdwpjo0u3i5g"]
+
+[ext_resource type="Script" uid="uid://dmyo261twg53r" path="res://the_player.gd" id="1_ldjpy"]
+[ext_resource type="Texture2D" uid="uid://ceu3s0pkmunuu" path="res://icon.svg" id="1_omskb"]
+[ext_resource type="PackedScene" uid="uid://blit1jcatfu1q" path="res://heart.tscn" id="2_ch8sh"]
+[ext_resource type="Script" uid="uid://dx083bilrmmw" path="res://hurt_box.gd" id="2_xtg2f"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5egib"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vbne"]
+size = Vector2(20, 19.836967)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_db32i"]
+
+[node name="the player" type="CharacterBody2D" unique_id=1628515613 groups=["the player"]]
+script = ExtResource("1_ldjpy")
+GRAVITY_PP = 100
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1160846414 groups=["the player"]]
+scale = Vector2(1.8852779, 1.8852779)
+shape = SubResource("RectangleShape2D_5egib")
+debug_color = Color(0.9806711, 0.99089676, 0.8716684, 0.41960785)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=596205903]
+zoom = Vector2(1.575, 1.575)
+limit_smoothed = true
+position_smoothing_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Camera2D" unique_id=27665100]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Camera2D/CanvasLayer" unique_id=2080127594]
+offset_left = -3.0517578e-05
+offset_top = 0.99998474
+offset_right = 39.99997
+offset_bottom = 40.999985
+scale = Vector2(1.4520713, 1.4520713)
+theme_override_constants/separation = 5
+
+[node name="TextureRect" parent="Camera2D/CanvasLayer/HBoxContainer" unique_id=606478407 instance=ExtResource("2_ch8sh")]
+layout_mode = 2
+
+[node name="Hurt_box" type="Area2D" parent="." unique_id=974309512 node_paths=PackedStringArray("the_taker") groups=["the player"]]
+script = ExtResource("2_xtg2f")
+the_taker = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurt_box" unique_id=869378026 groups=["the player"]]
+position = Vector2(0, -0.1657356)
+scale = Vector2(2.033147, 2.033147)
+shape = SubResource("RectangleShape2D_1vbne")
+debug_color = Color(0.1254902, 0.63529414, 0.38039216, 0.7411765)
+
+[node name="Hit_box" type="Area2D" parent="." unique_id=1584324366]
+position = Vector2(31, 0)
+scale = Vector2(1.3887773, 1.3887773)
+
+[node name="the_attack" type="Sprite2D" parent="Hit_box" unique_id=590923392]
+rotation = 1.5707964
+scale = Vector2(0.14963101, 0.14963101)
+texture = ExtResource("1_omskb")
+
+[node name="Hit_box" type="CollisionShape2D" parent="Hit_box" unique_id=755204616]
+scale = Vector2(0.99774027, 1)
+shape = SubResource("RectangleShape2D_db32i")
+debug_color = Color(0.88235295, 0.31764707, 0.29411766, 0.23921569)
+
+[node name="Attack_Timer" type="Timer" parent="Hit_box" unique_id=1959355577]
+wait_time = 0.1
+
+[node name="visuals" type="Node2D" parent="." unique_id=710855169]
+texture_filter = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="visuals" unique_id=1279285440 groups=["the player"]]
+scale = Vector2(0.28507745, 0.28507745)
+texture = ExtResource("1_omskb")
+
+[connection signal="area_entered" from="Hit_box" to="." method="_on_hit_box_area_entered"]
+[connection signal="area_exited" from="Hit_box" to="." method="_on_hit_box_area_exited"]
+[connection signal="timeout" from="Hit_box/Attack_Timer" to="." method="_on_attack_timer_timeout"]

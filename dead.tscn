@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://d3lshplgb7jwc"]
+
+[ext_resource type="Script" uid="uid://cgm334gm3jkuv" path="res://button.gd" id="1_8f3xj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_db32i"]
+bg_color = Color(0.23753911, 0.23753914, 0.23753902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5egib"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1vbne"]
+bg_color = Color(0.43519226, 0.4351923, 0.43519217, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vd04c"]
+bg_color = Color(0.6955031, 0.6955032, 0.6955029, 1)
+
+[node name="Control" type="Control" unique_id=1457652942]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_vertical_guides_ = [464.0]
+
+[node name="Panel" type="Panel" parent="." unique_id=1805171863]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(23.218134, 14.505536)
+theme_override_styles/panel = SubResource("StyleBoxFlat_db32i")
+
+[node name="Button" type="Button" parent="Panel" unique_id=1102539862]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.0129209515
+anchor_right = -0.0129209515
+anchor_bottom = 1.0
+offset_left = 5.8144207
+offset_top = 23.370388
+offset_right = 48.814423
+offset_bottom = 23.370388
+grow_vertical = 2
+scale = Vector2(0.67704636, 0.29784593)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_5egib")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1vbne")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vd04c")
+text = "re try"
+script = ExtResource("1_8f3xj")
+
+[node name="Label" type="Label" parent="Panel" unique_id=1499622189]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 5.4698625
+offset_top = 2.0681753
+offset_right = 87.469864
+offset_bottom = 2.0681763
+grow_vertical = 2
+scale = Vector2(0.37075213, 0.37075213)
+text = "game over"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=594853744]
+position = Vector2(465, 287)
+zoom = Vector2(1.24, 1.135)

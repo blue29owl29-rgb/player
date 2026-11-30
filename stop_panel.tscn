@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://b6qauvamo3hv5"]
+
+[ext_resource type="Script" uid="uid://dm8pe3k5x7yh" path="res://stop_panel.gd" id="1_bl6os"]
+[ext_resource type="Script" uid="uid://63cbgjosu8jd" path="res://back.gd" id="2_jdbg2"]
+[ext_resource type="Script" uid="uid://dnkc7sf07s3pi" path="res://exit.gd" id="3_6ur05"]
+[ext_resource type="Script" uid="uid://ejhxx70eg2d0" path="res://menu.gd" id="4_0j01f"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_db32i"]
+bg_color = Color(0.45685214, 0.4568522, 0.4568522, 0.74509805)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5egib"]
+bg_color = Color(0.3647059, 0.3647059, 0.3647059, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1vbne"]
+bg_color = Color(0.2673042, 0.26730424, 0.2673041, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2u7jv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ebxd8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2hxjc"]
+
+[node name="stop Panel" type="Panel" unique_id=125397620]
+z_index = 3
+offset_left = -380.0
+offset_top = -118.99997
+offset_right = -340.0
+offset_bottom = -78.99997
+scale = Vector2(15.078934, 8.177374)
+theme_override_styles/panel = SubResource("StyleBoxFlat_db32i")
+script = ExtResource("1_bl6os")
+
+[node name="Label" type="Label" parent="." unique_id=1564466375]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 10.79358
+offset_top = 0.25107986
+offset_right = 96.79358
+offset_bottom = 0.25107956
+grow_vertical = 2
+scale = Vector2(0.19574802, 0.19574802)
+text = "قائمة التوقف"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="back" type="Button" parent="." unique_id=402476171]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 14.775678
+offset_top = 7.6997805
+offset_right = 65.77568
+offset_bottom = 7.6997795
+grow_vertical = 2
+scale = Vector2(0.16989924, 0.16989924)
+theme_override_styles/normal = SubResource("StyleBoxFlat_5egib")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1vbne")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2u7jv")
+text = "العودة"
+script = ExtResource("2_jdbg2")
+
+[node name="exit" type="Button" parent="." unique_id=264781976]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 14.670884
+offset_top = 27.200314
+offset_right = 65.67088
+offset_bottom = 27.20031
+grow_vertical = 2
+scale = Vector2(0.16989924, 0.16989924)
+theme_override_styles/normal = SubResource("StyleBoxFlat_5egib")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1vbne")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ebxd8")
+text = "الخروج"
+script = ExtResource("3_6ur05")
+
+[node name="menu" type="Button" parent="." unique_id=1583839264]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 11.05556
+offset_top = 17.994053
+offset_right = 109.214325
+offset_bottom = 17.994053
+grow_vertical = 2
+scale = Vector2(0.16989924, 0.16989924)
+theme_override_styles/normal = SubResource("StyleBoxFlat_5egib")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1vbne")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2hxjc")
+text = "القائمة الرئيسة"
+script = ExtResource("4_0j01f")
