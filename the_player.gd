@@ -16,9 +16,9 @@ const the_player_damge = 1
 var enmey 
 var can_attack = false
 var attack = false
-const dash_speed = 2000
-var wall_push = 2000
-const  max_jumps = 2
+const dash_speed = 600
+var wall_push = 300
+var  max_jumps = 2
 var  jump_lift = 2
 const jump = -600
 const speed = 200
@@ -49,8 +49,6 @@ func _physics_process(delta):
 		panel.panel()
 	if Input_lock == false:
 		dir = Input.get_axis("left" , "right")
-		if !Kb:
-			velocity.x = dir * speed
 		if dir != 0:
 			facing = sign(dir)
 			if !can_attack:
@@ -123,7 +121,7 @@ func lose_hearts():
 
 func _JUMP():
 	if Input.is_action_just_released("jump") and velocity.y < 0:
-		jump_lift -= 1 
+		max_jumps = 1 
 		velocity.y =  jump / 4
 	if Input.is_action_just_pressed("jump") :
 		if is_on_floor():
@@ -144,6 +142,7 @@ func _on_wall():
 		if Input.is_action_just_pressed("jump"):
 			velocity.y = jump
 			velocity.x = get_wall_normal().x * wall_push
+			dash_timer = 0.2
 func _on_hit_box_area_entered(area: Area2D) -> void:
 	
 	if area.is_in_group("Enemy"):
@@ -169,8 +168,12 @@ func take_dmg(amount,pos = null):
 		if d != 0:
 			push_dir = d
 	Kb = true
-	velocity.x = push_dir * 500
-	velocity.y = -350
+	if pos != null and pos.y > global_position.y+16:
+		velocity.x = 0
+		velocity.y = -500
+	else :
+		velocity.x = push_dir * 200
+		velocity.y = -200
 	await lose_hearts()
 	draw_hearts()
 	await get_tree().create_timer(0.3).timeout
