@@ -3,6 +3,7 @@ extends CharacterBody2D
 @onready var attack_timer = $"attack Timer"
 var the_player = CharacterBody2D
 @onready var hp_bar = $hp_bar
+@onready var visuals = $visuals
 
 
 
@@ -19,6 +20,7 @@ var time_end
 var gravity = 565656
 var dead = false
 var player_hurt_box : Area2D = null
+var walk_time = 0.0
 
 func _ready() -> void:
 	hp = max_hp
@@ -27,6 +29,12 @@ func _ready() -> void:
 	attack_timer.one_shot = true
 func _physics_process(delta: float) -> void:
 	velocity.y = gravity * delta
+	if velocity.x != 0:
+		walk_time += delta * 10
+		visuals.position.y = sin(walk_time) * 2
+	else:
+		visuals.position.y = 0
+		dis = the_player.global_position - global_position
 	if hp <= 0 :
 		dead = true
 		queue_free()
@@ -37,8 +45,7 @@ func _physics_process(delta: float) -> void:
 	$visuals.scale.x = facing
 	move_and_slide()
 	if move:
-		
-		dis = the_player.global_position - global_position
+
 		 
 		_attack()
 		
@@ -57,7 +64,6 @@ func take_dmg(amount):
 func _on_see_area_area_entered(area: Area2D) -> void:
 	if area.is_in_group("the player"):
 		move = true
-		print("i see you")
 func _on_see_area_area_exited(area: Area2D) -> void:
 	move = false
 func hit_box_area_entered(area: Area2D) -> void:

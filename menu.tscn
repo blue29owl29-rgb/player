@@ -22,23 +22,34 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Label" type="Label" parent="Panel" unique_id=1022244514]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.21289065
+anchor_top = -0.062500104
+anchor_right = -0.21289065
+anchor_bottom = -0.062500104
 offset_left = 184.0
 offset_top = 26.00003
 offset_right = 269.0
 offset_bottom = 49.00003
-scale = Vector2(9.591008, 6.8417983)
+scale = Vector2(4.070824, 2.9039447)
 text = "  اسم اللعبة  "
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Button" type="Button" parent="Panel" unique_id=1393316067]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.515625
+anchor_top = -0.39583325
+anchor_right = -0.515625
+anchor_bottom = -0.39583325
 offset_left = 440.0
 offset_top = 196.0
 offset_right = 482.0
 offset_bottom = 227.0
-scale = Vector2(6.2183094, 3.3591826)
+scale = Vector2(3.5467417, 1.9159795)
 button_mask = 7
 text = "العب"
 autowrap_trim_flags = 0
@@ -46,31 +57,44 @@ icon_alignment = 1
 text_direction = 2
 language = "ar"
 script = ExtResource("1_lti8b")
+metadata/_edit_use_anchors_ = true
 
 [node name="Button2" type="Button" parent="Panel" unique_id=450189122]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.45703125
+anchor_top = -0.59375
+anchor_right = -0.45703125
+anchor_bottom = -0.59375
 offset_left = 387.0
 offset_top = 318.0
 offset_right = 448.0
 offset_bottom = 349.0
-scale = Vector2(6.2183094, 3.3591826)
+scale = Vector2(3.1752462, 1.7152945)
 button_mask = 7
 text = "اعدادات"
 autowrap_trim_flags = 0
 icon_alignment = 1
 text_direction = 2
 language = "ar"
+metadata/_edit_use_anchors_ = true
 
 [node name="Button3" type="Button" parent="Panel" unique_id=2012744780]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.4472656
+anchor_top = -0.8368055
+anchor_right = -0.4472656
+anchor_bottom = -0.8368055
 offset_left = 385.0
 offset_top = 443.0
 offset_right = 446.0
 offset_bottom = 474.0
-scale = Vector2(6.2183094, 3.3591826)
+scale = Vector2(3.00771, 1.6247901)
 button_mask = 7
 text = "من نحن"
 autowrap_trim_flags = 0
 icon_alignment = 1
 text_direction = 2
 language = "ar"
+metadata/_edit_use_anchors_ = true

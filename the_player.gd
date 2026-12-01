@@ -175,7 +175,7 @@ func take_dmg(amount,pos = null):
 		velocity.x = 0
 		velocity.y = -500
 	else :
-		velocity.x = push_dir * 200
+		velocity.x = push_dir * 90
 		velocity.y = -200
 	await lose_hearts()
 	draw_hearts()

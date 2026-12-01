@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://di2d7px7qwnvu"]
+
+[ext_resource type="PackedScene" uid="uid://b6qauvamo3hv5" path="res://stop_panel.tscn" id="1_u403o"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=95601413]
+
+[node name="stop Panel" parent="." unique_id=125397620 instance=ExtResource("1_u403o")]
+offset_left = -263.0
+offset_top = 14.000001
+offset_right = -223.0
+offset_bottom = 54.0
+scale = Vector2(19.211882, 10.41869)

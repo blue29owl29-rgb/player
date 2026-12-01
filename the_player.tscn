@@ -14,7 +14,6 @@ size = Vector2(20, 19.836967)
 
 [node name="the player" type="CharacterBody2D" unique_id=1628515613 groups=["the player"]]
 script = ExtResource("1_ldjpy")
-GRAVITY_PP = 100
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1160846414 groups=["the player"]]
 scale = Vector2(1.8852779, 1.8852779)
@@ -22,18 +21,19 @@ shape = SubResource("RectangleShape2D_5egib")
 debug_color = Color(0.9806711, 0.99089676, 0.8716684, 0.41960785)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=596205903]
-zoom = Vector2(1.575, 1.575)
+zoom = Vector2(0.55, 0.55)
 limit_smoothed = true
 position_smoothing_enabled = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Camera2D" unique_id=27665100]
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Camera2D/CanvasLayer" unique_id=2080127594]
+z_index = -1
 offset_left = -3.0517578e-05
 offset_top = 0.99998474
 offset_right = 39.99997
 offset_bottom = 40.999985
-scale = Vector2(1.4520713, 1.4520713)
+scale = Vector2(0.4720518, 0.4720518)
 theme_override_constants/separation = 5
 
 [node name="TextureRect" parent="Camera2D/CanvasLayer/HBoxContainer" unique_id=606478407 instance=ExtResource("2_ch8sh")]
