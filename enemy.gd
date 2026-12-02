@@ -37,7 +37,10 @@ func _physics_process(delta: float) -> void:
 		
 	if hp <= 0 :
 		dead = true
+		$visuals/AnimatedSprite2D.play("dead")
+		await $visuals/AnimatedSprite2D.animation_finished
 		queue_free()
+		return
 	dis = the_player.global_position - global_position
 	velocity.x = sign(dis.x) * speed
 	

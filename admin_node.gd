@@ -8,7 +8,7 @@ var dir
 	
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("spawn enemy "):
-		dir = sign(the_player.scale.x)
+		dir = sign(the_player.get_node("visuals").scale.x)
 		spawn_enemy()
 	if Input.is_action_just_pressed("heal"):
 		the_player.heal(1)

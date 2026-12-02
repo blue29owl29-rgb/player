@@ -7,6 +7,7 @@ extends CharacterBody2D
 @onready var the_attack = $Hit_box/the_attack
 @onready var attack_timer = $Hit_box/Attack_Timer
 @onready var my_hurt_box = $Hurt_box
+@onready var shot = preload("res://shot.tscn")
 
 var Input_lock = false
 const max_hp = 5
@@ -37,7 +38,6 @@ func _ready() -> void:
 	hp = max_hp
 	the_attack.hide()
 	draw_hearts()
-	
 func _physics_process(delta):
 	hp = min(hp , max_hp)
 	if hp <= 0 :
@@ -48,6 +48,9 @@ func _physics_process(delta):
 	if Input.is_action_just_pressed("stop menu"):
 		Input_lock = true
 		panel.panel()
+	if Input.is_action_just_pressed("gun"):
+		shot.instantiate()
+		_shot()
 	if Input_lock == false:
 		dir = Input.get_axis("left" , "right")
 		if dir != 0:
@@ -72,7 +75,6 @@ func _physics_process(delta):
 		move_and_slide()
 	else :
 		dir = 0
-	
 func _idle():
 	
 	pass
@@ -97,14 +99,11 @@ func _Attack():
 	attack_timer.start()
 	if attack and enmey :
 		_hit(enmey)
-
 func heal(amount):
 	hp = min(hp + amount , max_hp)
 	var new_heart = draw_hearts()
 	await new_heart.play("heal")
 	new_heart.play("normal")
-	
-	
 func draw_hearts():
 	for b in HBox.get_children():
 		b.queue_free()
@@ -114,12 +113,9 @@ func draw_hearts():
 		HBox.add_child(h)
 		last = h 
 	return last
-		
 func lose_hearts():
 	HBox.get_child(hp).play("lose hearts")
 	await HBox.get_child(hp).get_child(0).animation_finished
-	 
-
 func _JUMP():
 	if Input.is_action_just_released("jump") and velocity.y < 0:
 		 
@@ -159,7 +155,6 @@ func _on_hit_box_area_exited(area: Area2D) -> void:
 func _on_attack_timer_timeout() -> void:
 		can_attack = false
 		the_attack.hide()
-
 func take_dmg(amount,pos = null):
 	if invincible:
 		return
@@ -183,16 +178,16 @@ func take_dmg(amount,pos = null):
 	Kb = false
 	await get_tree().create_timer(1.0).timeout
 	invincible = false
-		
-	
 func _dead():
 	my_hurt_box.dead = true
 	get_tree().change_scene_to_file("res://dead.tscn")
-	
 func _hit(e):
 	if e and is_instance_valid(e) and e.dead == false:
 		e.give_dmg (the_player_damge)
 		if last_adir.y > 0:
 			velocity.y = -500
 			jump_lift = max_jumps
-		
+func _shot():
+	shot.charging()
+	
+	
