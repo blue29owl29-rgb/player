@@ -4,10 +4,11 @@ extends Node2D
 var enemy_scene = preload("res://Enemy.tscn")
 var dis = 600
 var dir 
-func _ready() -> void:
-	dir = sign(the_player.scale.x)
+
+	
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("spawn enemy "):
+		dir = sign(the_player.scale.x)
 		spawn_enemy()
 	if Input.is_action_just_pressed("heal"):
 		the_player.heal(1)

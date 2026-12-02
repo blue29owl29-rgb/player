@@ -12,7 +12,7 @@ var max_hp = randi_range(1 , 3)
 var hp 
 var move = false
 var dis = Vector2.ZERO
-var speed = 230
+var speed = 150
 var attack = false
 var can_attack = false
 var dmg = 1
@@ -34,7 +34,7 @@ func _physics_process(delta: float) -> void:
 		visuals.position.y = sin(walk_time) * 2
 	else:
 		visuals.position.y = 0
-		dis = the_player.global_position - global_position
+		
 	if hp <= 0 :
 		dead = true
 		queue_free()
