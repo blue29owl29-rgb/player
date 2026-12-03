@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bg8w5d47dgc47"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_db32i"]
+size = Vector2(25.263813, 150.73018)
+
+[node name="Boss_Area" type="Area2D" unique_id=1226891849]
+scale = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=151231033]
+position = Vector2(0, -68)
+scale = Vector2(12.888232, 1.0482308)
+shape = SubResource("RectangleShape2D_db32i")
+debug_color = Color(0.84313726, 0.8509804, 0.19215687, 0.41960785)
+
+[node name="spikes" type="Node2D" parent="." unique_id=1541320135]
+
+[node name="Area2D" type="Area2D" parent="spikes" unique_id=200112231]

@@ -1,6 +1,6 @@
 extends Area2D
 
-@onready var the_player =  $".."
+@onready var the_player =  $the_player
 @onready var the_shot_V =  $AnimatedSprite2D
 
 var speed = 200

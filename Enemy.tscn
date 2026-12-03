@@ -222,19 +222,19 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dulu7"]
 size = Vector2(58.15197, 22.674147)
 
-[node name="Enemy" type="CharacterBody2D" unique_id=1808740475 groups=["Enemy"]]
+[node name="Enemy" type="CharacterBody2D" unique_id=1808740475 groups=["Enemis"]]
 script = ExtResource("1_2hac7")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1193756086 groups=["Enemy"]]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1193756086 groups=["Enemis"]]
 position = Vector2(1, 2)
 shape = SubResource("RectangleShape2D_db32i")
 debug_color = Color(0.9698916, 0.99561316, 0.8665735, 0.41960785)
 
-[node name="Hurt_box" type="Area2D" parent="." unique_id=1941983658 node_paths=PackedStringArray("the_taker") groups=["Enemy"]]
+[node name="Hurt_box" type="Area2D" parent="." unique_id=1941983658 node_paths=PackedStringArray("the_taker") groups=["Enemis"]]
 script = ExtResource("2_e6d4v")
 the_taker = NodePath("..")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurt_box" unique_id=1658696952 groups=["Enemy"]]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurt_box" unique_id=1658696952 groups=["Enemis"]]
 position = Vector2(0.50000095, 5)
 scale = Vector2(1.2862729, 1.2862729)
 shape = SubResource("RectangleShape2D_5egib")

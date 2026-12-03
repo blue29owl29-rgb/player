@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cy43fcwl5oy6b"]
+
+[ext_resource type="Texture2D" uid="uid://yh341hoirgj0" path="res://player things/laser.png" id="2_6xxrv"]
+[ext_resource type="Script" uid="uid://csn51c7bywakm" path="res://lazer.gd" id="2_lnbgr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vbne"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5egib"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_nvy5s"]
+a = Vector2(0, -131)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=2103031487]
+position = Vector2(261, 149)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1085561157]
+shape = SubResource("RectangleShape2D_1vbne")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CollisionShape2D" unique_id=1470976389]
+sprite_frames = SubResource("SpriteFrames_5egib")
+
+[node name="lazer" type="Node2D" parent="." unique_id=1795937505]
+position = Vector2(0, -12)
+scale = Vector2(2, 2)
+script = ExtResource("2_lnbgr")
+
+[node name="Area2D" type="Area2D" parent="lazer" unique_id=944188253]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="lazer/Area2D" unique_id=163609095]
+shape = SubResource("SegmentShape2D_nvy5s")
+debug_color = Color(0.9490847, 0.22819835, 3.85046e-07, 0.41960785)
+
+[node name="AnimatedSprite2D" type="Sprite2D" parent="lazer/Area2D/CollisionShape2D" unique_id=274386056]
+position = Vector2(-2.1093104e-13, 0)
+rotation = -1.5707964
+scale = Vector2(0.01, 0.377)
+texture = ExtResource("2_6xxrv")
+centered = false
+offset = Vector2(0, -7.945)
+
+[connection signal="area_entered" from="lazer/Area2D" to="lazer" method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="lazer/Area2D" to="lazer" method="_on_area_2d_area_exited"]

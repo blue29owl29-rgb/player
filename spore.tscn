@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://cvafcqj6di8sg"]
+
+[ext_resource type="Texture2D" uid="uid://bv8ta0hxgnn5c" path="res://enemys/spore/spore.png" id="1_g2xo4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e1fmx"]
+atlas = ExtResource("1_g2xo4")
+region = Rect2(0, 0, 391, 290)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hv6x"]
+atlas = ExtResource("1_g2xo4")
+region = Rect2(391, 0, 391, 290)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h75p1"]
+atlas = ExtResource("1_g2xo4")
+region = Rect2(782, 0, 391, 290)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fkvk7"]
+atlas = ExtResource("1_g2xo4")
+region = Rect2(0, 290, 391, 290)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qiame"]
+atlas = ExtResource("1_g2xo4")
+region = Rect2(391, 290, 391, 290)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ulwv0"]
+atlas = ExtResource("1_g2xo4")
+region = Rect2(782, 290, 391, 290)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_meind"]
+atlas = ExtResource("1_g2xo4")
+region = Rect2(0, 580, 391, 290)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1nplk"]
+atlas = ExtResource("1_g2xo4")
+region = Rect2(391, 580, 391, 290)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fkms4"]
+atlas = ExtResource("1_g2xo4")
+region = Rect2(782, 580, 391, 290)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_db32i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e1fmx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3hv6x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h75p1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fkvk7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qiame")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ulwv0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_meind")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1nplk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fkms4")
+}],
+"loop": 1,
+"name": &"explode",
+"speed": 7.0
+}]
+
+[node name="spore" type="Area2D" unique_id=695945170]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1317342634]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1293125148]
+sprite_frames = SubResource("SpriteFrames_db32i")
+animation = &"explode"
+frame_progress = 0.44830704
