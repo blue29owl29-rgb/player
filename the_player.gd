@@ -24,7 +24,7 @@ var  jump_lift = 2
 const jump = -600
 const speed = 200
 const  gravity = 1200
-var  GRAVITY_PP = 600
+var  GRAVITY_PP = 200
 var dir = 0.0
 var dead = false
 var facing
@@ -33,6 +33,7 @@ var Kb = false
 var invincible = false
 var dash_timer = 0.0
 var last_adir =Vector2.ZERO
+var wall_grav = false
 func _ready() -> void:
 	
 	hp = max_hp
@@ -135,6 +136,7 @@ func _dash():
 		velocity.x = dir_Ax * dash_speed 
 func _on_wall():
 	if is_on_wall() : 
+		
 		jump_lift = max_jumps
 		if Input.is_action_just_pressed("jump"):
 			velocity.y = jump
@@ -155,29 +157,36 @@ func _on_hit_box_area_exited(area: Area2D) -> void:
 func _on_attack_timer_timeout() -> void:
 		can_attack = false
 		the_attack.hide()
-func take_dmg(amount,pos = null):
+func take_dmg(amount,boss = false,pos = null):
 	if invincible:
 		return
 	invincible = true
-	hp -= amount
-	var push_dir = -visuals.scale.x
-	if pos != null:
-		var d = sign(global_position.x - pos.x)
-		if d != 0:
-			push_dir = d
-	Kb = true
-	if pos != null and pos.y > global_position.y+16:
-		velocity.x = 0
-		velocity.y = -500
-	else :
-		velocity.x = push_dir * 90
-		velocity.y = -200
-	await lose_hearts()
-	draw_hearts()
-	await get_tree().create_timer(0.3).timeout
-	Kb = false
-	await get_tree().create_timer(1.0).timeout
-	invincible = false
+	if boss == true:
+		hp -= amount
+		await lose_hearts()
+		draw_hearts()
+		await get_tree().create_timer(1.0).timeout
+		invincible = false
+	if boss == false:
+		hp -= amount
+		var push_dir = -visuals.scale.x
+		if pos != null:
+			var d = sign(global_position.x - pos.x)
+			if d != 0:
+				push_dir = d
+		Kb = true
+		if pos != null and pos.y > global_position.y+16:
+			velocity.x = 0
+			velocity.y = -500
+		else :
+			velocity.x = push_dir * 90
+			velocity.y = -200
+		await lose_hearts()
+		draw_hearts()
+		await get_tree().create_timer(0.3).timeout
+		Kb = false
+		await get_tree().create_timer(1.0).timeout
+		invincible = false
 func _dead():
 	my_hurt_box.dead = true
 	get_tree().change_scene_to_file("res://dead.tscn")

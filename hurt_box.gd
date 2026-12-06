@@ -6,5 +6,5 @@ func _process(delta: float) -> void:
 	if the_taker.dead == true :
 		dead = true 
 
-func give_dmg(amount):
-	the_taker.take_dmg(amount)
+func give_dmg(amount,boss = false, pos = null):
+	the_taker.take_dmg(amount,boss,pos)

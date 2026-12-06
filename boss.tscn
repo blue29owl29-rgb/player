@@ -1,26 +1,38 @@
 [gd_scene format=3 uid="uid://cy43fcwl5oy6b"]
 
+[ext_resource type="Script" uid="uid://b2woop7v380ls" path="res://boss.gd" id="1_skx2t"]
 [ext_resource type="Texture2D" uid="uid://yh341hoirgj0" path="res://player things/laser.png" id="2_6xxrv"]
 [ext_resource type="Script" uid="uid://csn51c7bywakm" path="res://lazer.gd" id="2_lnbgr"]
+[ext_resource type="Texture2D" uid="uid://ceu3s0pkmunuu" path="res://icon.svg" id="3_o1i15"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1vbne"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_5egib"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_o1i15")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_nvy5s"]
 a = Vector2(0, -131)
+b = Vector2(0, 0)
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=2103031487]
-position = Vector2(261, 149)
+[node name="boss" type="CharacterBody2D" unique_id=2103031487]
+script = ExtResource("1_skx2t")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1085561157]
 shape = SubResource("RectangleShape2D_1vbne")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CollisionShape2D" unique_id=1470976389]
+scale = Vector2(0.1470566, 0.1470566)
 sprite_frames = SubResource("SpriteFrames_5egib")
 
 [node name="lazer" type="Node2D" parent="." unique_id=1795937505]
-position = Vector2(0, -12)
 scale = Vector2(2, 2)
 script = ExtResource("2_lnbgr")
 

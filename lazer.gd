@@ -9,13 +9,17 @@ enum state {idle,grow,spin,shrink}
 # idle -> grow -> spin -> shrink -> idle
 
 var max_length := 0.513
-var speed := 0.2
+var speed := 0.4
 var spin_left := 0.0
-var spin_duration := 5.0
+var spin_duration := 10.0
 var damged := false
+var on = false
 func _ready() -> void:
-	State = State.idle
+	State = state.idle
 func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("spawn enemy "):
+		
+		lazer_on()
 	match State:
 		state.grow:
 			length = min(length + speed * delta, max_length)
@@ -32,12 +36,14 @@ func _process(delta: float) -> void:
 			length = max(length - speed * delta, 0.01)
 			lazer.scale.x = length
 			if length <= 0.01:
+				on = false
 				State = state.idle
 				lazer_area. rotation = 0
 				length = 0
 
 func lazer_on() -> void:
 # a second call while it runs is simply ignored
+	on = true
 	if State == state.idle:
 		length = 0
 		State = state.grow
@@ -47,12 +53,14 @@ func lazer_off() -> void:
 		State = state.shrink
 
 func _on_area_2d_area_entered (area: Area2D) -> void:
-	if area.name == "Hurt_box" and is_in_group("Enemis") and not damged and State == state.spin :
+	if area.name=="Hurt_box"and area.is_in_group("the player")and!damged and State==state.spin:
+		print("oh")
 		damged = true
-		area.give_dmg(1)
+		var boss = true
+		area.give_dmg(1,boss)
 		await get_tree().create_timer(0.1) .timeout
 		damged = false
 
 func _on_area_2d_area_exited(area: Area2D) -> void:
-	if area.name == "Hurt_box" and is_in_group("Enemis") and damged:
+	if area.name == "Hurt_box" and is_in_group("the player") and damged:
 		damged = false
