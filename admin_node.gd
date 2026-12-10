@@ -2,11 +2,14 @@ extends Node2D
 
 @onready var the_player = $"../the_player"
 var enemy_scene = preload("res://Enemy.tscn")
+@export var enable_debug_tools := false
 var dis = 600
 var dir 
 
 	
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
+	if not enable_debug_tools or not OS.is_debug_build():
+		return
 	if Input.is_action_just_pressed("spawn enemy "):
 		dir = sign(the_player.get_node("visuals").scale.x)
 		spawn_enemy()

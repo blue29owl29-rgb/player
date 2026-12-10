@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://enemys/bosss/masked giant/Ramal_Alnisyan_Masked_Giant/masked_giant/masked_giant.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://the_player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://stop_panel.tscn" id="3"]
+
+[sub_resource type="RectangleShape2D" id="Floor"]
+size = Vector2(920, 64)
+
+[sub_resource type="RectangleShape2D" id="Wall"]
+size = Vector2(32, 900)
+
+[node name="MaskedGiantDemo" type="Node2D"]
+
+[node name="Sky" type="Polygon2D" parent="."]
+color = Color(0.37, 0.25, 0.31, 1)
+polygon = PackedVector2Array(-700, -800, 1500, -800, 1500, 950, -700, 950)
+
+[node name="FarDunes" type="Polygon2D" parent="."]
+color = Color(0.56, 0.36, 0.34, 1)
+polygon = PackedVector2Array(-700, 90, 0, -100, 125, -55, 352, -148, 550, 45, 844, -71, 1500, 31, 1500, 650, -700, 650)
+
+[node name="Pass" type="Polygon2D" parent="."]
+color = Color(0.37, 0.25, 0.29, 1)
+polygon = PackedVector2Array(-680, -100, 95, -120, 230, 150, 392, 172, 561, -30, 699, -72, 1350, -208, 1350, 660, -680, 660)
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(460, 256)
+
+[node name="Shape" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("Floor")
+
+[node name="Sand" type="Polygon2D" parent="Floor"]
+color = Color(0.68, 0.45, 0.34, 1)
+polygon = PackedVector2Array(-510, -32, 510, -32, 510, 240, -510, 240)
+
+[node name="SandLip" type="Polygon2D" parent="Floor"]
+color = Color(0.8, 0.57, 0.4, 1)
+polygon = PackedVector2Array(-510, -32, 510, -32, 510, -26, -510, -26)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, 0)
+shape = SubResource("Wall")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(920, 0)
+shape = SubResource("Wall")
+
+[node name="Player" parent="." instance=ExtResource("2")]
+position = Vector2(270, 182)
+
+[node name="stop Panel" parent="Player" instance=ExtResource("3")]
+process_mode = 3
+
+[node name="MaskedGiant" parent="." instance=ExtResource("1")]
+position = Vector2(575, 224)
+player_path = NodePath("../Player")

@@ -58,7 +58,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_nwk1g")
 }],
-"loop": 2,
+"loop": 0,
 "name": &"charging",
 "speed": 10.0
 }, {
@@ -97,11 +97,13 @@ height = 44.568745
 
 [node name="kame kame ha" type="Area2D" unique_id=785480576]
 scale = Vector2(0.6746187, 0.6746187)
+collision_layer = 1
+monitorable = false
 script = ExtResource("1_3ldfn")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1439925029]
 sprite_frames = SubResource("SpriteFrames_db32i")
-animation = &"got hit"
+animation = &"charging"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=640620097]
 rotation = 1.5707964
@@ -110,3 +112,4 @@ shape = SubResource("CapsuleShape2D_db32i")
 debug_color = Color(0.84313726, 0.039215688, 0, 0.5764706)
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

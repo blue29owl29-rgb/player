@@ -150,7 +150,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"attack",
-"speed": 1.0
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -288,9 +288,3 @@ metadata/_edit_use_anchors_ = true
 [node name="attack Timer" type="Timer" parent="." unique_id=389208844]
 wait_time = 0.69
 
-[connection signal="area_entered" from="See_Area" to="." method="_on_see_area_area_entered"]
-[connection signal="area_exited" from="See_Area" to="." method="_on_see_area_area_exited"]
-[connection signal="area_entered" from="visuals/Hit_box" to="." method="hit_box_area_entered"]
-[connection signal="area_exited" from="visuals/Hit_box" to="." method="hit_box_area_exited"]
-[connection signal="area_entered" from="Area_hitbox" to="." method="area_hitbox_area_e"]
-[connection signal="timeout" from="attack Timer" to="." method="timeout"]

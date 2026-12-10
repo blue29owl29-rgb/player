@@ -46,8 +46,9 @@ theme_override_font_sizes/font_size = 13
 theme_override_styles/normal = SubResource("StyleBoxFlat_5egib")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_1vbne")
 theme_override_styles/hover = SubResource("StyleBoxFlat_vd04c")
-text = "re try"
+text = "إعادة المحاولة"
 script = ExtResource("1_8f3xj")
+action = "retry"
 
 [node name="Label" type="Label" parent="Panel" unique_id=1499622189]
 texture_filter = 1
@@ -60,7 +61,7 @@ offset_right = 87.469864
 offset_bottom = 2.0681763
 grow_vertical = 2
 scale = Vector2(0.37075213, 0.37075213)
-text = "game over"
+text = "انتهت المحاولة"
 horizontal_alignment = 1
 vertical_alignment = 1
 

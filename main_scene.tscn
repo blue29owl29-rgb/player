@@ -3,7 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://ceu3s0pkmunuu" path="res://icon.svg" id="1_2c62f"]
 [ext_resource type="PackedScene" uid="uid://dfdwpjo0u3i5g" path="res://the_player.tscn" id="2_gyfs4"]
 [ext_resource type="Script" uid="uid://u4n68w6gxth3" path="res://admin_node.gd" id="4_d5x1h"]
-[ext_resource type="PackedScene" uid="uid://b6qauvamo3hv5" path="res://stop_panel.tscn" id="5_8mm7a"]
 [ext_resource type="Texture2D" uid="uid://mauixo8eriv3" path="res://tiles/forest.png" id="6_66tet"]
 [ext_resource type="Texture2D" uid="uid://b8gvlkdn4jvxo" path="res://tileset-grid-png.png.png" id="6_nfk4m"]
 [ext_resource type="Texture2D" uid="uid://bwl53c32m1ckq" path="res://tileset-forest-png.png" id="7_66tet"]
@@ -13,7 +12,11 @@
 [ext_resource type="Texture2D" uid="uid://c07ybetxtm7yb" path="res://forest/forest tree 2.png" id="11_qwutr"]
 [ext_resource type="Texture2D" uid="uid://cnvrqhkpdgofo" path="res://forest/forest tree 1.png" id="12_671wp"]
 [ext_resource type="Texture2D" uid="uid://cbw6nn36fu2ph" path="res://forest/vines.png" id="13_mo76n"]
+[ext_resource type="PackedScene" uid="uid://bg8w5d47dgc47" path="res://boss_area.tscn" id="14_2jcla"]
 [ext_resource type="Texture2D" uid="uid://ggydak2t317b" path="res://forest/bush.png" id="14_42l1d"]
+
+[ext_resource type="Script" path="res://demo_route.gd" id="15_route"]
+[ext_resource type="PackedScene" path="res://Enemy.tscn" id="16_wolf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_db32i"]
 
@@ -262,174 +265,8 @@ texture_region_size = Vector2i(81, 86)
 4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-33.72351, -35.432167, 24.191002, -35.25231, 31.745064, -29.316973, 35.342247, -20.863613, 36.60125, -11.51096, 32.644356, -9.532513, 32.10479, 35.25231, -33.004074, 35.61203)
 5:0/0 = 0
 5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-36.60125, -35.072453, 35.701958, -35.072453, 36.24154, 36.151604, -35.34224, 35.97175)
-22:0/0 = 0
-23:0/0 = 0
-24:0/0 = 0
-25:0/0 = 0
-26:0/0 = 0
-27:0/0 = 0
-28:0/0 = 0
-29:0/0 = 0
-30:0/0 = 0
-31:0/0 = 0
-32:0/0 = 0
-33:0/0 = 0
-34:0/0 = 0
-35:0/0 = 0
-36:0/0 = 0
-37:0/0 = 0
-0:1/0 = 0
-1:1/0 = 0
-2:1/0 = 0
-3:1/0 = 0
-4:1/0 = 0
-5:1/0 = 0
-6:1/0 = 0
-7:1/0 = 0
-8:1/0 = 0
-9:1/0 = 0
-10:1/0 = 0
-11:1/0 = 0
-12:1/0 = 0
-13:1/0 = 0
-14:1/0 = 0
-15:1/0 = 0
-16:1/0 = 0
-17:1/0 = 0
-18:1/0 = 0
-19:1/0 = 0
-20:1/0 = 0
-21:1/0 = 0
-22:1/0 = 0
-23:1/0 = 0
-24:1/0 = 0
-25:1/0 = 0
-26:1/0 = 0
-27:1/0 = 0
-28:1/0 = 0
-29:1/0 = 0
-30:1/0 = 0
-31:1/0 = 0
-32:1/0 = 0
-33:1/0 = 0
-34:1/0 = 0
-35:1/0 = 0
-36:1/0 = 0
-37:1/0 = 0
-0:2/0 = 0
-1:2/0 = 0
-2:2/0 = 0
-3:2/0 = 0
-4:2/0 = 0
-5:2/0 = 0
-6:2/0 = 0
-7:2/0 = 0
-8:2/0 = 0
-9:2/0 = 0
-10:2/0 = 0
-11:2/0 = 0
-12:2/0 = 0
-13:2/0 = 0
-14:2/0 = 0
-15:2/0 = 0
-16:2/0 = 0
-17:2/0 = 0
-18:2/0 = 0
-19:2/0 = 0
-20:2/0 = 0
-21:2/0 = 0
-22:2/0 = 0
-23:2/0 = 0
-24:2/0 = 0
-25:2/0 = 0
-26:2/0 = 0
-27:2/0 = 0
-28:2/0 = 0
-29:2/0 = 0
-30:2/0 = 0
-31:2/0 = 0
-32:2/0 = 0
-33:2/0 = 0
-34:2/0 = 0
-35:2/0 = 0
-36:2/0 = 0
-37:2/0 = 0
-0:3/0 = 0
-1:3/0 = 0
-2:3/0 = 0
-3:3/0 = 0
-4:3/0 = 0
-5:3/0 = 0
-6:3/0 = 0
-7:3/0 = 0
-8:3/0 = 0
-9:3/0 = 0
-10:3/0 = 0
-11:3/0 = 0
-12:3/0 = 0
-13:3/0 = 0
-14:3/0 = 0
-15:3/0 = 0
-16:3/0 = 0
-17:3/0 = 0
-18:3/0 = 0
-19:3/0 = 0
-20:3/0 = 0
-21:3/0 = 0
-22:3/0 = 0
-23:3/0 = 0
-24:3/0 = 0
-25:3/0 = 0
-26:3/0 = 0
-27:3/0 = 0
-28:3/0 = 0
-29:3/0 = 0
-30:3/0 = 0
-31:3/0 = 0
-32:3/0 = 0
-34:3/0 = 0
-35:3/0 = 0
-36:3/0 = 0
-37:3/0 = 0
-0:4/0 = 0
-1:4/0 = 0
-2:4/0 = 0
-3:4/0 = 0
-4:4/0 = 0
-5:4/0 = 0
-6:4/0 = 0
-7:4/0 = 0
-8:4/0 = 0
-9:4/0 = 0
-10:4/0 = 0
-11:4/0 = 0
-12:4/0 = 0
-13:4/0 = 0
-14:4/0 = 0
-15:4/0 = 0
-17:4/0 = 0
-18:4/0 = 0
-19:4/0 = 0
-20:4/0 = 0
-21:4/0 = 0
-22:4/0 = 0
-23:4/0 = 0
-24:4/0 = 0
-25:4/0 = 0
-26:4/0 = 0
-27:4/0 = 0
-28:4/0 = 0
-29:4/0 = 0
-30:4/0 = 0
-31:4/0 = 0
-32:4/0 = 0
-34:4/0 = 0
-35:4/0 = 0
-36:4/0 = 0
-37:4/0 = 0
 6:0/0 = 0
 6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(31.58677, -34.48531, -29.803032, -34.48531, -34.410988, -30.471935, -37.08657, -22.147894, -38.870293, -11.742844, -34.708275, -9.364546, -33.965057, -1.3377914, -33.370483, 10.405052, -32.478622, 15.607574, -32.32998, 35.525818, 30.992195, 35.823105)
-7:0/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wr18j"]
 texture = ExtResource("7_66tet")
@@ -443,6 +280,9 @@ physics_layer_0/collision_layer = 1
 sources/2 = SubResource("TileSetAtlasSource_7ycvg")
 sources/3 = SubResource("TileSetAtlasSource_wr18j")
 sources/0 = SubResource("TileSetAtlasSource_qwutr")
+
+[sub_resource type="RectangleShape2D" id="ForestCrossing"]
+size = Vector2(150, 22)
 
 [node name="main_scene" type="Node2D" unique_id=1048838866]
 
@@ -468,6 +308,7 @@ scale = Vector2(0.2591527, 0.2591527)
 texture = ExtResource("1_2c62f")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=296085430]
+disabled = true
 scale = Vector2(1.7003503, 1.7003503)
 shape = SubResource("RectangleShape2D_db32i")
 
@@ -486,15 +327,6 @@ shape = SubResource("RectangleShape2D_db32i")
 
 [node name="the_player" parent="." unique_id=308330913 instance=ExtResource("2_gyfs4")]
 position = Vector2(123, 294)
-
-[node name="stop Panel" parent="the_player" unique_id=125397620 instance=ExtResource("5_8mm7a")]
-process_mode = 3
-visible = false
-offset_left = -499.00003
-offset_top = -277.0
-offset_right = -459.00003
-offset_bottom = -237.0
-scale = Vector2(25.87132, 14.030134)
 
 [node name="admin node" type="Node2D" parent="." unique_id=1669761645]
 script = ExtResource("4_d5x1h")
@@ -578,3 +410,31 @@ repeat_times = 3
 [node name="Sprite2D" type="Sprite2D" parent="Layers/Parallax2D6/Parallax2D7" unique_id=1867226445]
 scale = Vector2(2, 2)
 texture = ExtResource("14_42l1d")
+
+[node name="Boss_Area" parent="." unique_id=1226891849 instance=ExtResource("14_2jcla")]
+position = Vector2(2132, 312)
+
+[node name="ForestCrossing" type="StaticBody2D" parent="."]
+position = Vector2(1702, 343)
+
+[node name="Shape" type="CollisionShape2D" parent="ForestCrossing"]
+shape = SubResource("ForestCrossing")
+
+[node name="Timber" type="Polygon2D" parent="ForestCrossing"]
+color = Color(0.32, 0.28, 0.20, 1)
+polygon = PackedVector2Array(-75, -11, 75, -11, 75, -4, -75, -4)
+
+[node name="WolfTrail" parent="." instance=ExtResource("16_wolf")]
+position = Vector2(590, 290)
+
+[node name="WolfCrossing" parent="." instance=ExtResource("16_wolf")]
+position = Vector2(1395, 290)
+
+[node name="Route" type="Node2D" parent="."]
+script = ExtResource("15_route")
+stage = "forest"
+
+[node name="CaveMarker" type="Polygon2D" parent="."]
+position = Vector2(2435, 315)
+polygon = PackedVector2Array(-22, -8, 3, -8, 3, -13, 18, -2, 3, 9, 3, 4, -22, 4)
+color = Color(0.94, 0.74, 0.45, 1)

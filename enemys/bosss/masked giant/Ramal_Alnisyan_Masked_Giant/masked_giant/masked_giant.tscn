@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://enemys/bosss/masked giant/Ramal_Alnisyan_Masked_Giant/masked_giant/masked_giant.gd" id="1"]
+
+[node name="MaskedGiant" type="Node2D"]
+z_index = 3
+script = ExtResource("1")
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+layer = 30
+
+[node name="Tip" type="Label" parent="Overlay"]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -51.0
+offset_right = -8.0
+offset_bottom = -11.0
+theme_override_colors/font_color = Color(1, 0.92, 0.81, 1)
+theme_override_colors/font_outline_color = Color(0.09, 0.07, 0.1, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Black" type="ColorRect" parent="Overlay"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03, 0.025, 0.045, 1)

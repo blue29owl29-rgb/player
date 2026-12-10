@@ -1,54 +1,19 @@
 [gd_scene format=3 uid="uid://cy43fcwl5oy6b"]
 
 [ext_resource type="Script" uid="uid://b2woop7v380ls" path="res://boss.gd" id="1_skx2t"]
-[ext_resource type="Texture2D" uid="uid://yh341hoirgj0" path="res://player things/laser.png" id="2_6xxrv"]
 [ext_resource type="Script" uid="uid://csn51c7bywakm" path="res://lazer.gd" id="2_lnbgr"]
-[ext_resource type="Texture2D" uid="uid://ceu3s0pkmunuu" path="res://icon.svg" id="3_o1i15"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vbne"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_5egib"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("3_o1i15")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_nvy5s"]
-a = Vector2(0, -131)
-b = Vector2(0, 0)
+[ext_resource type="Texture2D" path="res://laser_keeper.svg" id="3_art"]
 
 [node name="boss" type="CharacterBody2D" unique_id=2103031487]
+collision_layer = 0
+collision_mask = 0
 script = ExtResource("1_skx2t")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1085561157]
-shape = SubResource("RectangleShape2D_1vbne")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CollisionShape2D" unique_id=1470976389]
-scale = Vector2(0.1470566, 0.1470566)
-sprite_frames = SubResource("SpriteFrames_5egib")
+[node name="KeeperArt" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -14)
+texture = ExtResource("3_art")
 
 [node name="lazer" type="Node2D" parent="." unique_id=1795937505]
-scale = Vector2(2, 2)
+position = Vector2(0, -20)
 script = ExtResource("2_lnbgr")
-
-[node name="Area2D" type="Area2D" parent="lazer" unique_id=944188253]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="lazer/Area2D" unique_id=163609095]
-shape = SubResource("SegmentShape2D_nvy5s")
-debug_color = Color(0.9490847, 0.22819835, 3.85046e-07, 0.41960785)
-
-[node name="AnimatedSprite2D" type="Sprite2D" parent="lazer/Area2D/CollisionShape2D" unique_id=274386056]
-position = Vector2(-2.1093104e-13, 0)
-rotation = -1.5707964
-scale = Vector2(0.01, 0.377)
-texture = ExtResource("2_6xxrv")
-centered = false
-offset = Vector2(0, -7.945)
-
-[connection signal="area_entered" from="lazer/Area2D" to="lazer" method="_on_area_2d_area_entered"]
-[connection signal="area_exited" from="lazer/Area2D" to="lazer" method="_on_area_2d_area_exited"]

@@ -3,25 +3,22 @@
 [ext_resource type="PackedScene" uid="uid://cy43fcwl5oy6b" path="res://boss.tscn" id="1_xcyte"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_db32i"]
-size = Vector2(25.263813, 150.73018)
+size = Vector2(320, 170)
 
 [node name="Boss_Area" type="Area2D" unique_id=1226891849]
 scale = Vector2(2, 2)
+collision_layer = 0
+collision_mask = 1
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=151231033]
-position = Vector2(0, -68)
-scale = Vector2(12.888232, 1.0482308)
+position = Vector2(0, -50)
 shape = SubResource("RectangleShape2D_db32i")
 debug_color = Color(0.84313726, 0.8509804, 0.19215687, 0.41960785)
 
-[node name="spikes" type="Node2D" parent="." unique_id=1541320135]
-
-[node name="Area2D" type="Area2D" parent="spikes" unique_id=200112231]
-
 [node name="CharacterBody2D" parent="." unique_id=2103031487 instance=ExtResource("1_xcyte")]
 position = Vector2(0, -9)
-scale = Vector2(1.9537263, 1.9537263)
+scale = Vector2(1.2, 1.2)
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1078519755]
-position = Vector2(0, -69.5)
-zoom = Vector2(0.78, 0.91)
+[connection signal="body_entered" from="." to="CharacterBody2D" method="arena_entered"]
+[connection signal="body_exited" from="." to="CharacterBody2D" method="arena_exited"]

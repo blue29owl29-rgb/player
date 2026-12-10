@@ -2,8 +2,13 @@
 
 [ext_resource type="Script" uid="uid://cgm334gm3jkuv" path="res://button.gd" id="1_lti8b"]
 
+[ext_resource type="Script" path="res://enemys/bosss/masked giant/Ramal_Alnisyan_Masked_Giant/masked_giant/open_masked_giant.gd" id="2_masked_giant_entry"]
+
+[ext_resource type="Script" path="res://demo_menu.gd" id="3_menu"]
+
 [node name="menu" type="Control" unique_id=2045347596]
 process_mode = 3
+script = ExtResource("3_menu")
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -98,3 +103,21 @@ icon_alignment = 1
 text_direction = 2
 language = "ar"
 metadata/_edit_use_anchors_ = true
+
+[node name="TryMaskedGiant" type="Button" parent="Panel"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -156.0
+offset_top = -38.0
+offset_right = -10.0
+offset_bottom = -9.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 15
+text = "تجربة العملاق"
+text_direction = 2
+language = "ar"
+script = ExtResource("2_masked_giant_entry")

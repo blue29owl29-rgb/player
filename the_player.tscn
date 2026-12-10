@@ -1,9 +1,18 @@
 [gd_scene format=3 uid="uid://dfdwpjo0u3i5g"]
 
 [ext_resource type="Script" uid="uid://dmyo261twg53r" path="res://the_player.gd" id="1_ldjpy"]
-[ext_resource type="Texture2D" uid="uid://ceu3s0pkmunuu" path="res://icon.svg" id="1_omskb"]
+[ext_resource type="SpriteFrames" path="res://player things/faris_frames.tres" id="1_omskb"]
 [ext_resource type="PackedScene" uid="uid://blit1jcatfu1q" path="res://heart.tscn" id="2_ch8sh"]
+[ext_resource type="Script" uid="uid://dosoh2o36v321" path="res://camera_2d.gd" id="2_pcdq1"]
 [ext_resource type="Script" uid="uid://dx083bilrmmw" path="res://hurt_box.gd" id="2_xtg2f"]
+[ext_resource type="PackedScene" uid="uid://b6qauvamo3hv5" path="res://stop_panel.tscn" id="5_4nfp3"]
+
+[ext_resource type="Shader" path="res://player things/faris_damage_flash.gdshader" id="7_damage_flash"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_faris_flash"]
+resource_local_to_scene = true
+shader = ExtResource("7_damage_flash")
+shader_parameter/flash_amount = 0.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5egib"]
 
@@ -24,6 +33,8 @@ debug_color = Color(0.9806711, 0.99089676, 0.8716684, 0.41960785)
 zoom = Vector2(0.55, 0.55)
 limit_smoothed = true
 position_smoothing_enabled = true
+position_smoothing_speed = 8.355
+script = ExtResource("2_pcdq1")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Camera2D" unique_id=27665100]
 
@@ -53,10 +64,10 @@ debug_color = Color(0.1254902, 0.63529414, 0.38039216, 0.7411765)
 position = Vector2(31, 0)
 scale = Vector2(1.3887773, 1.3887773)
 
-[node name="the_attack" type="Sprite2D" parent="Hit_box" unique_id=590923392]
-rotation = 1.5707964
-scale = Vector2(0.14963101, 0.14963101)
-texture = ExtResource("1_omskb")
+[node name="the_attack" type="Polygon2D" parent="Hit_box" unique_id=590923392]
+visible = false
+color = Color(0.91, 0.82, 0.62, 0.88)
+polygon = PackedVector2Array(-13, 9, -2, -12, 11, -8, 16, -1, 12, 8, 4, 12, 9, 3, 6, -4, 0, -6)
 
 [node name="Hit_box" type="CollisionShape2D" parent="Hit_box" unique_id=755204616]
 scale = Vector2(0.99774027, 1)
@@ -65,14 +76,27 @@ debug_color = Color(0.88235295, 0.31764707, 0.29411766, 0.23921569)
 
 [node name="Attack_Timer" type="Timer" parent="Hit_box" unique_id=1959355577]
 wait_time = 0.1
+one_shot = true
 
 [node name="visuals" type="Node2D" parent="." unique_id=710855169]
 texture_filter = 1
 
-[node name="Sprite2D" type="Sprite2D" parent="visuals" unique_id=1279285440 groups=["the player"]]
-scale = Vector2(0.28507745, 0.28507745)
-texture = ExtResource("1_omskb")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="visuals" unique_id=1279285440 groups=["the player"]]
+position = Vector2(0, 18)
+scale = Vector2(0.46, 0.46)
+material = SubResource("ShaderMaterial_faris_flash")
+sprite_frames = ExtResource("1_omskb")
+animation = &"idle"
+offset = Vector2(0, -48)
+
+[node name="stop Panel" parent="." unique_id=125397620 instance=ExtResource("5_4nfp3")]
+process_mode = 3
+visible = false
+offset_left = -478.0
+offset_top = -275.0
+offset_right = -438.0
+offset_bottom = -235.0
+scale = Vector2(25.151293, 13.639659)
 
 [connection signal="area_entered" from="Hit_box" to="." method="_on_hit_box_area_entered"]
-[connection signal="area_exited" from="Hit_box" to="." method="_on_hit_box_area_exited"]
 [connection signal="timeout" from="Hit_box/Attack_Timer" to="." method="_on_attack_timer_timeout"]
